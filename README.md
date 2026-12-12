@@ -63,7 +63,7 @@ Uma lista de regras. **Todas as regras são conferidas**: cada uma que cumpre a 
 | Se | condição: **Ignorar** (padrão, sempre dispara), `==`, `!=`, `<`, `<=`, `>`, `>=`, Entre, Contém, Regex, É verdadeiro, É falso, É nulo, Não é nulo, É vazio, Não é vazio (número e verdadeiro/falso contam como não vazios, inclusive `0` e `false`) e **Hora \| Sol** |
 | Valor alvo | com o que comparar (texto ou número) |
 | E | abre mais um degrau de condição (veja **Escada de condições**) |
-| Esperar Por | (só aparece quando o Se tem condição, não em Ignorar) segundos de espera antes de enviar ("X segundos se não mudar"); se o valor deixar de cumprir a condição durante a espera, o envio é cancelado (ocupação com atraso para desligar); com `global.` ou `flow.`, o nó relê a variável no fim da espera. A espera continua depois de um deploy ou reinício do Node-RED |
+| Esperar Por | (só aparece quando o Se tem condição, não em Ignorar, salvo com a escada E aberta) segundos de espera antes de enviar ("X segundos se não mudar"); se o valor deixar de cumprir a condição durante a espera, o envio é cancelado (ocupação com atraso para desligar); com `global.` ou `flow.`, o nó relê a variável no fim da espera. A espera continua depois de um deploy ou reinício do Node-RED |
 | Enviar | texto, número, booleano, JSON ou **Entrada** (o valor recebido) |
 | Enviar Sempre | (Estado) marcado, envia a cada disparo; desmarcado, a regra ignora o valor igual ao último que ela mesma enviou (volta a enviar depois que outra regra mudar o estado) |
 | MQTT | publica direto no broker (Broker, Tópico, QoS, Retain) |
