@@ -4,6 +4,16 @@ Um nó para o Node-RED que concentra, num lugar só, o que normalmente exige vá
 
 Neway Automações.
 
+## Funções
+
+- Três tipos de ação: **Estado**, **Leitura** e **Comando**.
+- Entradas por **MQTT**, `msg`, `flow`, `global`, **Hora | Sol** ou **Ping** (com ou sem porta).
+- Uma regra pode monitorar **várias Entradas**.
+- **Escada de condições (E)**: exige mais de uma condição na mesma regra.
+- **Esperar Por**: só envia se a condição continuar valendo, também com a escada E; continua depois de deploy (e de reinício, se o Node-RED guardar o contexto em disco).
+- **MSG**, **MQTT** e **Gravar Global** independentes: a mesma regra pode fazer os três.
+- Balão de ajuda em cada campo e cadastro de **broker** dentro do próprio nó.
+
 ## O que vem no pacote
 
 Na paleta, no grupo **Neway Auto**, aparece um nó:
@@ -63,7 +73,7 @@ Uma lista de regras. **Todas as regras são conferidas**: cada uma que cumpre a 
 | Se | condição: **Ignorar** (padrão, sempre dispara), `==`, `!=`, `<`, `<=`, `>`, `>=`, Entre, Contém, Regex, É verdadeiro, É falso, É nulo, Não é nulo, É vazio, Não é vazio (número e verdadeiro/falso contam como não vazios, inclusive `0` e `false`) e **Hora \| Sol** |
 | Valor alvo | com o que comparar (texto ou número) |
 | E | abre mais um degrau de condição (veja **Escada de condições**) |
-| Esperar Por | (só aparece quando o Se tem condição, não em Ignorar, salvo com a escada E aberta) segundos de espera antes de enviar ("X segundos se não mudar"); se o valor deixar de cumprir a condição durante a espera, o envio é cancelado (ocupação com atraso para desligar); com `global.` ou `flow.`, o nó relê a variável no fim da espera. A espera continua depois de um deploy ou reinício do Node-RED |
+| Esperar Por | (só aparece quando o Se tem condição, não em Ignorar, salvo com a escada E aberta) segundos de espera antes de enviar ("X segundos se não mudar"); se o valor deixar de cumprir a condição durante a espera, o envio é cancelado (ocupação com atraso para desligar); com `global.` ou `flow.`, o nó relê a variável no fim da espera. A espera continua depois de um deploy (e de um reinício, se o contexto do Node-RED for guardado em disco) |
 | Enviar | texto, número, booleano, JSON ou **Entrada** (o valor recebido) |
 | Enviar Sempre | (Estado) marcado, envia a cada disparo; desmarcado, a regra ignora o valor igual ao último que ela mesma enviou (volta a enviar depois que outra regra mudar o estado) |
 | MQTT | publica direto no broker (Broker, Tópico, QoS, Retain) |
