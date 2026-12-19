@@ -59,7 +59,7 @@ No **Estado**, cada Entrada tem três caixas que não funcionam juntas (marcar u
 - **MQTT**: o próprio nó se inscreve num tópico (Broker, Tópico com `+` e `#`, QoS), sem precisar de `mqtt in`. A Propriedade é o que será lido da mensagem.
 - **Hora | Sol**: abre uma lista com **Intervalo** (a cada N segundos), **Hora fixa** (HH:MM), **Nascer do sol** ou **Pôr do sol**. A Propriedade é o que vai para a Saída (uma mensagem com a hora ou o valor atual de uma variável). Hora fixa e sol têm os **Dias** da semana. Dispara também uma vez ao iniciar. Dispensa o `inject`.
 
-Sem nenhuma das caixas, com Propriedade `global.` ou `flow.`, a Entrada observa mudanças da variável.
+Sem nenhuma das caixas, a Entrada só aceita Propriedade `global.` ou `flow.` (com o nome da variável) e observa as mudanças dela; `msg.` não existe aí.
 
 No **Comando** a Entrada também pode ser MQTT (ela é alimentada só pelo tópico; a mensagem do fio alimenta as outras Entradas). A **Leitura** não tem MQTT na Entrada: ela lê `msg.` (da mensagem que dispara o nó), `flow.` ou `global.`; para receber de um tópico use o **Estado**.
 
