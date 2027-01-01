@@ -13,7 +13,7 @@ Neway Automações.
 - **Esperar Por**: só envia se a condição continuar valendo, também com a escada E; continua depois de deploy (e de reinício, se o Node-RED guardar o contexto em disco).
 - **MSG**, **MQTT** e **Gravar Global** independentes: a mesma regra pode fazer os três.
 - Balão de ajuda em cada campo e cadastro de **broker** dentro do próprio nó.
-- Cada **Entrada** e cada **Regra** com fundo de cor própria no editor.
+- Cada **Entrada** e cada **Regra** com fundo de cor própria, e ordem mudada arrastando.
 
 ## O que vem no pacote
 
@@ -39,7 +39,13 @@ O campo **Tipo de ação** (logo abaixo de Nome) define o que o nó faz e quais 
 |---|---|---|
 | **Estado** | só saída | observa algo (MQTT, horário, intervalo, variável) e envia o estado |
 | **Leitura** | entrada e saída | a mensagem que chega é só o gatilho: o nó lê as Entradas e roda as regras |
-| **Comando** | só entrada | recebe uma mensagem e publica no MQTT pelas regras |
+| **Comando** | só entrada | recebe uma mensagem e, pelas regras, publica no MQTT ou grava numa variável global |
+
+## No editor
+
+- Cada **Entrada** e cada **Regra** é um bloco com fundo de cor própria. O número e a cor seguem a posição na lista.
+- Para mudar a ordem, arraste pelo ícone de três linhas ou pelo nome (**Entrada N**, **Regra N**). A regra continua apontando para a mesma Entrada, e o fio acompanha a regra.
+- O **X**, na base direita do bloco, exclui. O número ao lado dele, depois da seta, é a porta de saída da regra; `-` é regra sem porta.
 
 ## Ajuda nos campos
 
@@ -75,9 +81,9 @@ Uma lista de regras. **Todas as regras são conferidas**: cada uma que cumpre a 
 | Valor alvo | com o que comparar (texto ou número) |
 | E | abre mais um degrau de condição (veja **Escada de condições**) |
 | Esperar Por | (só aparece quando o Se tem condição, não em Ignorar, salvo com a escada E aberta) segundos de espera antes de enviar ("X segundos se não mudar"); se o valor deixar de cumprir a condição durante a espera, o envio é cancelado (ocupação com atraso para desligar); com `global.` ou `flow.`, o nó relê a variável no fim da espera. A espera continua depois de um deploy (e de um reinício, se o contexto do Node-RED for guardado em disco) |
-| Enviar | texto, número, booleano, JSON ou **Entrada** (o valor recebido) |
+| Enviar | texto, número, booleano, JSON ou **Entrada** (o valor recebido ou lido). Na Leitura, regra nova não oferece Entrada. Número em branco vale 0; JSON inválido não envia |
 | Enviar Sempre | (Estado) marcado, envia a cada disparo; desmarcado, a regra ignora o valor igual ao último que ela mesma enviou (volta a enviar depois que outra regra mudar o estado) |
-| MQTT | publica direto no broker (Broker, Tópico, QoS, Retain) |
+| MQTT | publica o valor direto no broker (Broker, Tópico, QoS, Retain); no Estado e na Leitura, com a Propriedade da MSG em `payload.campo`, vai o objeto `{"campo": valor}` |
 | Gravar Global | grava o valor numa variável global |
 | MSG | envia o valor pela porta de saída (Propriedade `msg.`, `payload` por padrão); só regras com MSG marcada têm porta |
 
@@ -121,6 +127,16 @@ Atenção em "presença **E** noite": se anoitecer com a pessoa já no cômodo, 
 - **Publicar no MQTT** (Comando): Entrada `msg.payload`, regra Ignorar com MQTT (Broker e Tópico) enviando a Entrada (no lugar de um `mqtt out`).
 - **Mensagem fixa** (Leitura): Entrada `msg._msgid`, regra Ignorar com Enviar JSON (no lugar de um `template`).
 
+## Cuidados
+
+- Regra sem MSG, MQTT e Gravar Global é aceita, mas não faz nada.
+- **É nulo** nunca dispara: valor nulo é descartado antes das regras.
+- `== "true"` não casa com o verdadeiro/falso; use **É verdadeiro** ou **É falso**.
+- Hora fixa fora do formato HH:MM não dispara nem avisa.
+- No operador Hora, o minuto de **Até** não conta, e nenhum dia marcado vale como todos.
+- Com tópico `+` ou `#`, `msg.topic` não traz o tópico recebido.
+- Estado que observa uma variável global e grava nela mesma pode entrar em laço.
+
 ## Etiqueta
 
-Abaixo do nó aparece o valor atual das variáveis que ele grava; fica verde quando o valor é `ON` e com anel amarelo durante uma espera.
+Abaixo do nó aparece o valor atual das variáveis que ele grava; com uma só variável, fica verde quando o valor é `ON`. Anel amarelo durante uma espera.
