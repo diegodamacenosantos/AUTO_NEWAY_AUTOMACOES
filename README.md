@@ -13,6 +13,7 @@ Neway Automações.
 - **Esperar Por**: só envia se a condição continuar valendo, também com a escada E; continua depois de deploy (e de reinício, se o Node-RED guardar o contexto em disco).
 - **MSG**, **MQTT** e **Gravar Global** independentes: a mesma regra pode fazer os três.
 - Balão de ajuda em cada campo e cadastro de **broker** dentro do próprio nó.
+- Cada **Entrada** e cada **Regra** com fundo de cor própria no editor.
 
 ## O que vem no pacote
 
@@ -108,7 +109,7 @@ Atenção em "presença **E** noite": se anoitecer com a pessoa já no cômodo, 
 
 ## Localização
 
-**Latitude** e **Longitude** da casa, usadas para calcular nascer e pôr do sol. Vazias, valem nascer às 6h e pôr às 18h.
+**Latitude** e **Longitude** da casa, usadas para calcular nascer e pôr do sol, com ponto ou vírgula. Vazias, valem nascer às 6h e pôr às 18h.
 
 ## Exemplos
 
